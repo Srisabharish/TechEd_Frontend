@@ -53,8 +53,8 @@ flutter:
   uses-material-design: true
 
   # ✅ Add your assets here (optional)
-  # assets:
-  #   - assets/images/
+  assets:
+    - assets/images/one.png
   #
   # ✅ Example if you want custom fonts
   # fonts:

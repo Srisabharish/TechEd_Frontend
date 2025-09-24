@@ -6,7 +6,7 @@ import 'package:geocoding/geocoding.dart';
 
 class AttendancePage extends StatefulWidget {
   final String userId; // from login
-  final String role;   // "Student" or "Trainer"
+  final String role; // "Student" or "Trainer"
 
   const AttendancePage({
     super.key,
@@ -134,10 +134,13 @@ class _AttendancePageState extends State<AttendancePage> {
         backgroundColor: Colors.transparent,
         flexibleSpace: Container(
           decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [Colors.green, Colors.yellowAccent],
+            gradient: const LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
+              colors: [
+                Color(0xFFBDC3C7), // Silver Sand
+                Color(0xFF2C3E50), // Pickled Bluewood
+              ],
             ),
           ),
         ),
@@ -164,8 +167,8 @@ class _AttendancePageState extends State<AttendancePage> {
                         ),
                         Text(
                           "Role: ${widget.role}",
-                          style: const TextStyle(
-                              fontSize: 16, color: Colors.grey),
+                          style:
+                              const TextStyle(fontSize: 16, color: Colors.grey),
                         ),
                         const SizedBox(height: 10),
                         Text(

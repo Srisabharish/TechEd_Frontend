@@ -56,7 +56,11 @@ class _HomeScreenState extends State<HomeScreen> {
     {"title": "Java OOP", "trainer": "Jane Smith", "time": "12:00 PM"},
     {"title": "Spring Boot API", "trainer": "Emily Johnson", "time": "2:00 PM"},
     {"title": "Data Structures", "trainer": "Michael Brown", "time": "4:00 PM"},
-    {"title": "Angular Essentials", "trainer": "Sarah Davis", "time": "6:00 PM"},
+    {
+      "title": "Angular Essentials",
+      "trainer": "Sarah Davis",
+      "time": "6:00 PM"
+    },
   ];
 
   @override
@@ -109,10 +113,13 @@ class _HomeScreenState extends State<HomeScreen> {
       drawer: Drawer(
         child: Container(
           decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [Colors.green, Colors.yellowAccent],
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
+            gradient: const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                Color(0xFFBDC3C7), // Silver Sand
+                Color(0xFF2C3E50), // Pickled Bluewood
+              ],
             ),
           ),
           child: SingleChildScrollView(
@@ -139,8 +146,8 @@ class _HomeScreenState extends State<HomeScreen> {
                       .push(MaterialPageRoute(builder: (_) => const Courses()));
                 }),
                 sidebarItem(Icons.person, 'Trainers', () {
-                  Navigator.of(context)
-                      .push(MaterialPageRoute(builder: (_) => const Trainers()));
+                  Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const Trainers()));
                 }),
                 sidebarItem(Icons.people, 'Students', () {
                   Navigator.of(context).push(
@@ -161,23 +168,24 @@ class _HomeScreenState extends State<HomeScreen> {
                   );
                 }),
                 sidebarItem(Icons.payment, 'Collections', () {
-                  Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => const CollectionsPage()));
+                  Navigator.of(context).push(MaterialPageRoute(
+                      builder: (_) => const CollectionsPage()));
                 }),
                 sidebarItem(Icons.bar_chart, 'Reports', () {
                   Navigator.of(context)
                       .push(MaterialPageRoute(builder: (_) => const Reports()));
                 }),
                 sidebarItem(Icons.settings, 'Settings', () {
-                  Navigator.of(context)
-                      .push(MaterialPageRoute(builder: (_) => const Settings()));
+                  Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const Settings()));
                 }),
                 Padding(
                   padding: const EdgeInsets.all(10.0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text("Role:", style: TextStyle(color: Colors.white)),
+                      const Text("Role:",
+                          style: TextStyle(color: Colors.white)),
                       // ✅ Corrected DropdownButton
                       DropdownButton<String>(
                         value: allowedRoles.contains(userRole)
@@ -296,7 +304,8 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
             const SizedBox(height: 16),
-            const Text("Manage your courses, trainers, students, and more with ease."),
+            const Text(
+                "Manage your courses, trainers, students, and more with ease."),
             const SizedBox(height: 16),
             Wrap(
               spacing: 8,
@@ -319,8 +328,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     children: [
                       Icon(stat['icon'], color: stat['color']),
                       const SizedBox(height: 8),
-                      Text(stat['title'], style: const TextStyle(fontWeight: FontWeight.bold)),
-                      Text(stat['count'].toString(), style: const TextStyle(fontSize: 18)),
+                      Text(stat['title'],
+                          style: const TextStyle(fontWeight: FontWeight.bold)),
+                      Text(stat['count'].toString(),
+                          style: const TextStyle(fontSize: 18)),
                     ],
                   ),
                 );
